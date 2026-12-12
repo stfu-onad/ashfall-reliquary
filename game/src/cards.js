@@ -8,9 +8,9 @@
 export const CARDS = [
   // --- starter deck ---
   { id: 'strike', name: 'Cinder Strike', cost: 1, type: 'attack', rarity: 'starter', target: 'enemy', icon: 'sword', hue: 18,
-    text: 'Deal 6 damage.', fx: { dmg: 6 }, up: { text: 'Deal 9 damage.', fx: { dmg: 9 } } },
+    text: 'Deal 7 damage.', fx: { dmg: 7 }, up: { text: 'Deal 10 damage.', fx: { dmg: 10 } } },
   { id: 'guard', name: 'Ashen Guard', cost: 1, type: 'skill', rarity: 'starter', target: 'self', icon: 'shield', hue: 210,
-    text: 'Gain 5 Block.', fx: { block: 5 }, up: { text: 'Gain 8 Block.', fx: { block: 8 } } },
+    text: 'Gain 6 Block.', fx: { block: 6 }, up: { text: 'Gain 9 Block.', fx: { block: 9 } } },
   { id: 'kindle', name: 'Kindle', cost: 1, type: 'skill', rarity: 'starter', target: 'enemy', icon: 'flame', hue: 32,
     text: 'Apply 3 Ember. Draw 1.', fx: { ember: 3, draw: 1 }, up: { text: 'Apply 5 Ember. Draw 1.', fx: { ember: 5, draw: 1 } } },
   // --- common ---
@@ -107,24 +107,24 @@ export const RELIC_BY_ID = Object.fromEntries(RELICS.map((r) => [r.id, r]));
 // Enemy kinds: shape drives the painted silhouette, moves are weighted
 // intents the engine rolls each turn. kind: attack/defend/buff/debuff/ember.
 export const ENEMIES = {
-  husk: { name: 'Ash Husk', hp: [24, 30], shape: 'husk', hue: 30, moves: [
+  husk: { name: 'Ash Husk', hp: [22, 28], shape: 'husk', hue: 30, moves: [
     { kind: 'attack', dmg: 7, w: 3 }, { kind: 'attack', dmg: 5, hits: 2, w: 2 }, { kind: 'defend', block: 6, w: 1 }] },
-  cultist: { name: 'Cinder Acolyte', hp: [26, 32], shape: 'cultist', hue: 8, moves: [
+  cultist: { name: 'Cinder Acolyte', hp: [24, 30], shape: 'cultist', hue: 8, moves: [
     { kind: 'buff', str: 2, w: 1 }, { kind: 'attack', dmg: 8, w: 3 }, { kind: 'ember', ember: 2, w: 1 }] },
-  hound: { name: 'Slag Hound', hp: [20, 26], shape: 'hound', hue: 22, moves: [
+  hound: { name: 'Slag Hound', hp: [19, 24], shape: 'hound', hue: 22, moves: [
     { kind: 'attack', dmg: 6, hits: 2, w: 3 }, { kind: 'attack', dmg: 10, w: 2 }] },
-  warden: { name: 'Reliquary Warden', hp: [40, 48], shape: 'warden', hue: 215, moves: [
+  warden: { name: 'Reliquary Warden', hp: [38, 46], shape: 'warden', hue: 215, moves: [
     { kind: 'attack', dmg: 11, w: 3 }, { kind: 'defend', block: 12, w: 2 }, { kind: 'debuff', weak: 1, w: 1 }] },
   moth: { name: 'Pyre Moth', hp: [22, 28], shape: 'moth', hue: 45, moves: [
     { kind: 'ember', ember: 3, w: 2 }, { kind: 'attack', dmg: 7, w: 2 }, { kind: 'debuff', vuln: 1, w: 1 }] },
-  brute: { name: 'Furnace Brute', hp: [52, 62], shape: 'brute', hue: 14, moves: [
+  brute: { name: 'Furnace Brute', hp: [50, 58], shape: 'brute', hue: 14, moves: [
     { kind: 'attack', dmg: 14, w: 3 }, { kind: 'buff', str: 3, w: 1 }, { kind: 'attack', dmg: 8, hits: 2, w: 2 }] },
-  wraith: { name: 'Choir Wraith', hp: [34, 42], shape: 'wraith', hue: 265, moves: [
+  wraith: { name: 'Choir Wraith', hp: [38, 46], shape: 'wraith', hue: 265, moves: [
     { kind: 'debuff', weak: 1, vuln: 1, w: 2 }, { kind: 'attack', dmg: 10, w: 3 }, { kind: 'defend', block: 9, w: 1 }] },
-  knight: { name: 'Knight of Cinders', hp: [58, 68], shape: 'knight', hue: 200, moves: [
+  knight: { name: 'Knight of Cinders', hp: [54, 64], shape: 'knight', hue: 200, moves: [
     { kind: 'attack', dmg: 13, w: 3 }, { kind: 'defend', block: 14, w: 2 }, { kind: 'buff', str: 2, w: 1 }] },
-  boss: { name: 'THE ASHFALL SAINT', hp: [150, 150], shape: 'saint', hue: 42, moves: [
-    { kind: 'attack', dmg: 15, w: 3 }, { kind: 'attack', dmg: 8, hits: 3, w: 2 },
+  boss: { name: 'THE ASHFALL SAINT', hp: [145, 145], shape: 'saint', hue: 42, moves: [
+    { kind: 'attack', dmg: 13, w: 3 }, { kind: 'attack', dmg: 7, hits: 3, w: 2 },
     { kind: 'debuff', weak: 1, vuln: 1, w: 1 }, { kind: 'buff', str: 2, w: 1 }, { kind: 'defend', block: 18, w: 1 }] },
 };
 export const ENCOUNTERS = [

@@ -34,8 +34,9 @@ node serve.ts
   rest-site upgrades, and three story events with real choices
 - **Feel**: cards fan and lift on hover, damage numbers land, screens
   shake on big hits, embers drift, WebAudio synth for every action
-- A greedy bot play-test wins about 1 run in 6 and reaches floor 8+
-  on average — hard, but the Saint can fall
+- A bot play-test (blocks big intents, drafts by rarity, never shops)
+  wins 3 of 6 seeded runs and reaches floor 7.5 on average — a real
+  climb, and the Saint can fall
 
 ## Structure
 

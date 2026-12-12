@@ -23,7 +23,7 @@ export function newRun(seed) {
   const rng = makeRng(seed);
   const G = {
     seed, rng, screen: 'title', floor: 0, gold: 99,
-    hp: 72, maxHp: 72, deck: STARTER_DECK.map((id) => newCard(id)),
+    hp: 80, maxHp: 80, deck: STARTER_DECK.map((id) => newCard(id)),
     relics: [], map: buildMap(rng), nodeId: null, visited: new Set(),
     combat: null, reward: null, shop: null, event: null, overlay: null,
     floaters: [], particles: [], shake: 0, log: [], kills: 0, cardsPlayed: 0,
@@ -111,7 +111,7 @@ export function startCombat(G, kind) {
   if (kind === 'boss') kinds = ['boss'];
   else if (kind === 'elite') kinds = rng.pick(ELITES);
   else kinds = ENCOUNTERS[clamp(G.floor === 0 ? rng.int(0, 1) : G.floor + rng.int(0, 3), 0, ENCOUNTERS.length - 1)];
-  const scale = 1 + G.floor * 0.05;
+  const scale = 1 + G.floor * 0.03;
   const enemies = kinds.map((k, i) => {
     const def = ENEMIES[k];
     const hp = Math.round(rng.int(def.hp[0], def.hp[1]) * (k === 'boss' ? 1 : scale));
